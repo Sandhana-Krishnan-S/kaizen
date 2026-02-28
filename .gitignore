@@ -1,4 +1,12 @@
-# binaries
+# Build outputs
 /build/
-/*.o
-a.out
+/kaizen
+/src/main
+/src/*.o
+
+# Tooling caches
+/.cache/
+/compile_commands.json
+
+# Misc
+/a.out

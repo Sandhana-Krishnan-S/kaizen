@@ -1,23 +1,29 @@
 #ifndef TIMER_H
 #define TIMER_H
 
-// Timer config
 typedef struct {
-    int focus_minutes;   // default: 25
-    int short_break;     // default: 5
-    int long_break;      // default: 15
-    int cycles_before_long; // default: 3
-    int max_cycle; //default: 2 
+    int focus_minutes;
+    int short_break;
+    int long_break;
+    int cycles_before_long;
+    int max_cycle;
 } TimerConfig;
 
-// Timer state
+typedef enum {
+    TIMER_PHASE_FOCUS = 0,
+    TIMER_PHASE_SHORT_BREAK,
+    TIMER_PHASE_LONG_BREAK,
+    TIMER_PHASE_COMPLETE
+} TimerPhase;
+
 typedef struct {
-    int cycle;       // current cycle number
-    int remaining;   // seconds left
-    int is_focus;    // 1 = focus, 0 = break
+    int cycle;
+    int remaining_seconds;
+    TimerPhase phase;
 } TimerState;
 
-void timer_init(TimerConfig *config, TimerState *state);
-int timer_tick(TimerConfig *config, TimerState *state);
+int timer_validate_config(const TimerConfig *config);
+void timer_init(const TimerConfig *config, TimerState *state);
+int timer_step(const TimerConfig *config, TimerState *state);
 
 #endif
